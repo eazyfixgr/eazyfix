@@ -446,7 +446,7 @@ export const defaultProjects: Project[] = [
   {
     id: 'game-lingo-greek',
     slug: 'lingo-greek',
-    category: 'android-games',
+    category: 'web-games',
     name: 'Lingo Greek',
     enabled: true,
     description: { el: 'Παιχνίδι λέξεων στα ελληνικά, single & multiplayer.', en: 'Greek word game, single & multiplayer.' },

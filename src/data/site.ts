@@ -34,7 +34,7 @@ export const site = {
     stats: [
       { value: '6', label: { el: 'τομείς', en: 'fields' } },
       { value: '40+', label: { el: 'projects', en: 'projects' } },
-      { value: '8', label: { el: 'πρότυπα', en: 'templates' } },
+      { value: '9', label: { el: 'πρότυπα', en: 'templates' } },
     ],
   },
   about: {

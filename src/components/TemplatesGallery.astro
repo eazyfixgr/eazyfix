@@ -12,14 +12,17 @@ const realEstate = projects.find((project) => project.slug === 'rita-samothraki'
 const realEstateShot = realEstate?.screenshots?.find(Boolean) ?? '/og.png';
 const realEstateUrl = realEstate?.url ?? 'https://realestate-samothraki.gr/';
 const realEstateProjectHref = locale === 'en' ? '/en/projects/rita-samothraki' : '/projects/rita-samothraki';
-const butcherHref = `/demo/kreopoleio-xatoupis?from=${locale}`;
+const vivinails = projects.find((project) => project.slug === 'vivinails' && project.enabled);
+const vivinailsShot = vivinails?.screenshots?.find(Boolean) ?? '/live-previews/vivinails.jpg';
+const vivinailsUrl = vivinails?.url ?? 'https://www.vivinails.workers.dev/';
+const vivinailsProjectHref = locale === 'en' ? '/en/projects/vivinails' : '/projects/vivinails';
 
 const copy =
   locale === 'en'
     ? {
         eyebrow: 'Ready-made pages',
-        title: 'Two live websites and eight templates for your business',
-        lead: 'See two websites in real use — the real estate agency and the butcher shop — then explore the other seven templates.',
+        title: 'Two live websites and nine templates for your business',
+        lead: 'See two websites in real use — the real estate agency and ViviNails — then explore the nine templates.',
         featuredEyebrow: 'Live examples',
         featuredTitle: 'Websites that already work',
         featuredLead: 'Open a real website and see how it could work for your business.',
@@ -29,10 +32,10 @@ const copy =
         realEstateText: 'Property listings, smart search, map and a complete management system.',
         realEstateCta: 'Visit the real website',
         realEstateProject: 'View the project',
-        butcherTitle: 'Butcher Shop',
-        butcherText: 'A family butcher shop with products, heritage and online orders.',
-        butcherCta: 'View the demo',
-        gridTitle: 'The other seven templates',
+        vivinailsTitle: 'ViviNails',
+        vivinailsText: 'A nail studio with online booking and a complete presentation.',
+        vivinailsCta: 'Visit the real website',
+        gridTitle: 'The nine templates',
         gridLead: 'Open any template to explore it live. If you like one, we adapt it to your business, your content and your brand.',
         view: 'View live demo',
         ctaTitle: 'Not sure which one fits?',
@@ -41,8 +44,8 @@ const copy =
       }
     : {
         eyebrow: 'Έτοιμες σελίδες',
-        title: 'Δύο ζωντανές σελίδες και οκτώ πρότυπα για την επιχείρησή σας',
-        lead: 'Δες πρώτα δύο σελίδες σε πραγματική χρήση — το μεσιτικό γραφείο και το κρεοπωλείο — και μετά τα υπόλοιπα επτά πρότυπα.',
+        title: 'Δύο ζωντανές σελίδες και εννέα πρότυπα για την επιχείρησή σας',
+        lead: 'Δες δύο σελίδες σε πραγματική χρήση — το μεσιτικό γραφείο και το ViviNails — και μετά τα εννέα πρότυπα.',
         featuredEyebrow: 'Ζωντανά παραδείγματα',
         featuredTitle: 'Σελίδες που δουλεύουν ήδη',
         featuredLead: 'Άνοιξε μια πραγματική σελίδα και δες πώς μπορεί να δουλέψει για την επιχείρησή σου.',
@@ -52,10 +55,10 @@ const copy =
         realEstateText: 'Αγγελίες ακινήτων, έξυπνη αναζήτηση, χάρτης και ολοκληρωμένο σύστημα διαχείρισης.',
         realEstateCta: 'Δείτε το πραγματικό site',
         realEstateProject: 'Δείτε το project',
-        butcherTitle: 'Κρεοπωλείο',
-        butcherText: 'Οικογενειακό κρεοπωλείο με προϊόντα, ιστορία και online παραγγελίες.',
-        butcherCta: 'Δείτε το demo',
-        gridTitle: 'Τα υπόλοιπα επτά πρότυπα',
+        vivinailsTitle: 'ViviNails',
+        vivinailsText: 'Studio περιποίησης νυχιών με online ραντεβού και ολοκληρωμένη παρουσίαση.',
+        vivinailsCta: 'Δείτε το πραγματικό site',
+        gridTitle: 'Τα εννέα πρότυπα',
         gridLead: 'Άνοιξε όποιο σου αρέσει και δες το ζωντανά. Αν ταιριάζει στην επιχείρησή σου, το προσαρμόζουμε στο περιεχόμενο, την επωνυμία και τις ανάγκες σου.',
         view: 'Δείτε το demo',
         ctaTitle: 'Δεν είστε σίγουροι ποιο ταιριάζει;',
@@ -64,7 +67,6 @@ const copy =
       };
 
 const contactHref = locale === 'en' ? '/en/#contact' : '/#contact';
-const remainingTemplates = templates.filter((template) => template.slug !== 'kreopoleio-xatoupis');
 ---
 
 <section class="page-hero">
@@ -103,18 +105,19 @@ const remainingTemplates = templates.filter((template) => template.slug !== 'kre
       </article>
 
       <article class="example-card">
-        <a class="example-overlay" href={butcherHref} aria-label={copy.butcherTitle} />
+        <a class="example-overlay" href={vivinailsUrl} target="_blank" rel="noopener" aria-label={copy.vivinailsTitle} />
         <div class="example-media">
-          <img src="/demo-previews/kreopoleio-xatoupis.jpg" alt={copy.butcherTitle} loading="lazy" />
-          <span class="example-badge"><i></i>{copy.demo}</span>
+          <img src={vivinailsShot} alt={copy.vivinailsTitle} loading="lazy" />
+          <span class="example-badge example-badge--live"><i></i>{copy.live}</span>
         </div>
         <div class="example-body">
-          <h3>{copy.butcherTitle}</h3>
-          <p>{copy.butcherText}</p>
+          <h3>{copy.vivinailsTitle}</h3>
+          <p>{copy.vivinailsText}</p>
           <span class="example-cta">
-            {copy.butcherCta}
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            {copy.vivinailsCta}
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
           </span>
+          <a class="example-sub" href={vivinailsProjectHref}>{copy.realEstateProject}</a>
         </div>
       </article>
     </div>
@@ -130,7 +133,7 @@ const remainingTemplates = templates.filter((template) => template.slug !== 'kre
     </div>
 
     <div class="gallery-grid">
-      {remainingTemplates.map((template) => {
+      {templates.map((template) => {
         const href = template.built ? `/demo/${template.slug}?from=${locale}` : null;
         const preview = template.preview ?? `/demo-previews/${template.slug}.jpg`;
         return (

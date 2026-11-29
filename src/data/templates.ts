@@ -82,6 +82,15 @@ export const templates: Template[] = [
     style: 'rustic-editorial',
     built: true,
   },
+  {
+    slug: 'nexora',
+    number: 9,
+    name: { el: 'NEXORA — Ασφάλεια & IT', en: 'NEXORA — Security & IT' },
+    category: { el: 'Ασφάλεια & IT', en: 'Security & IT' },
+    short: { el: 'CCTV, συναγερμοί, μηχανογράφηση & IT υποστήριξη.', en: 'CCTV, alarms, IT infrastructure & support.' },
+    style: 'corporate-security',
+    built: true,
+  },
 ];
 
 export function getTemplate(slug: string): Template | undefined {

@@ -8,6 +8,7 @@ import Restaurant from '../../components/templates/Restaurant.astro';
 import Dentist from '../../components/templates/Dentist.astro';
 import ClothingStore from '../../components/templates/ClothingStore.astro';
 import ButcherShop from '../../components/templates/ButcherShop.astro';
+import Nexora from '../../components/templates/Nexora.astro';
 import { getTemplate } from '../../data/templates';
 
 export const prerender = false;
@@ -28,6 +29,7 @@ const components: Record<string, any> = {
   odontiatreio: Dentist,
   rouxa: ClothingStore,
   'kreopoleio-xatoupis': ButcherShop,
+  nexora: Nexora,
 };
 
 const Demo = components[template.slug];
