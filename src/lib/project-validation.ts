@@ -15,6 +15,8 @@ export function validateProjects(value: unknown): string | null {
     slugs.add(p.slug);
     if (typeof p.name !== 'string' || !p.name.trim() || typeof p.category !== 'string' || typeof p.enabled !== 'boolean') return 'invalid_project';
     if (!bilingual(p.description) || !bilingual(p.body) || !record(p.features) || !strings(p.features.el) || !strings(p.features.en) || !strings(p.tags) || !strings(p.screenshots)) return 'invalid_content';
+    if (p.coverImage !== undefined && typeof p.coverImage !== 'string') return 'invalid_content';
+    if (typeof p.coverImage === 'string' && p.coverImage && !(p.screenshots as string[]).includes(p.coverImage)) return 'invalid_cover';
     if (typeof p.downloadUrl === 'string' && /\.(apk|exe|zip)(?:[?#]|$)/i.test(p.downloadUrl) && ['websites', 'repairs'].includes(p.category)) return 'unexpected_download';
     const fingerprint = JSON.stringify(p.description);
     descriptions.set(fingerprint, (descriptions.get(fingerprint) || 0) + 1);

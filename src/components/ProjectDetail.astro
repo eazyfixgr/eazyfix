@@ -37,7 +37,11 @@ const t =
         noShots: 'Screenshots σύντομα',
       };
 
-const shots = (project.screenshots ?? []).filter(Boolean);
+const allShots = (project.screenshots ?? []).filter(Boolean);
+const shots =
+  project.coverImage && allShots.includes(project.coverImage)
+    ? [project.coverImage, ...allShots.filter((shot) => shot !== project.coverImage)]
+    : allShots;
 const shotsJson = JSON.stringify(shots).replace(/</g, '\\u003c');
 const body = project.body?.[locale] || project.description[locale];
 const features = project.features?.[locale] ?? [];

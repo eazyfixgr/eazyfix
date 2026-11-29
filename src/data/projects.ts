@@ -53,6 +53,7 @@ export interface Project {
   downloadName?: string;
   downloadSize?: number;
   screenshots: string[];
+  coverImage?: string;
   featureIcons?: string[];
   pricing?: PricingBlock;
   service?: ServiceBlock;

@@ -27,7 +27,7 @@ const CATEGORY_META = {
   'android-games': { link: true, download: true, screenshots: true, rich: false },
   'web-games': { link: true, download: 'play', screenshots: true, rich: false },
   'windows-apps': { link: true, download: true, screenshots: true, rich: false },
-  repairs: { link: false, download: false, screenshots: false, rich: false },
+  repairs: { link: false, download: false, screenshots: true, rich: false },
 };
 
 const ICONS = {
@@ -240,6 +240,9 @@ async function uploadImages(files) {
       const res = await handleResponse(await fetch('/api/admin/upload', { method: 'POST', body: form }));
       const data = await res.json();
       if (data.url) state.editing.screenshots.push(data.url);
+    }
+    if (!state.editing.coverImage && state.editing.screenshots.length) {
+      state.editing.coverImage = state.editing.screenshots[0];
     }
     markDirty();
     setStatus('Ανέβηκε — πατήστε Αποθήκευση', 'ok');
@@ -573,18 +576,21 @@ function renderContentTab(project) {
 
 function renderMedia(project) {
   const shots = (project.screenshots || [])
-    .map(
-      (url, index) => `<div class="shot">
+    .map((url, index) => {
+      const isCover = project.coverImage ? url === project.coverImage : index === 0;
+      return `<div class="shot ${isCover ? 'is-cover' : ''}">
         <img src="${esc(url)}" alt="" />
+        <button type="button" class="shot-star ${isCover ? 'active' : ''}" data-action="set-cover" data-index="${index}" title="${isCover ? 'Κύρια εικόνα' : 'Ορισμός ως κύρια εικόνα'}" aria-label="${isCover ? 'Κύρια εικόνα' : 'Ορισμός ως κύρια εικόνα'}" aria-pressed="${isCover}">${isCover ? '★' : '☆'}</button>
         <button type="button" class="shot-remove" data-action="remove-shot" data-index="${index}" aria-label="Διαγραφή">×</button>
-      </div>`
-    )
+        ${isCover ? '<span class="shot-badge">Κύρια</span>' : ''}
+      </div>`;
+    })
     .join('');
 
   return `<div class="panel">
     <div class="form-section">
       <h3>Screenshots</h3>
-      <p class="hint">Οι πρώτες εικόνες εμφανίζονται στη gallery της σελίδας. Σύρετε για αλλαγή σειράς; προς το παρόν χρησιμοποιήστε τη σειρά προσθήκης.</p>
+      <p class="hint">Η εικόνα με το <strong>★</strong> εμφανίζεται στην κάρτα του project στην αρχική σελίδα. Πάτησε το αστεράκι σε όποια εικόνα θέλεις ως κύρια. Αν δεν ορίσεις κύρια, χρησιμοποιείται η πρώτη.</p>
       ${shots ? `<div class="shots">${shots}</div>` : ''}
       <div class="field"><label>Προσθήκη εικόνας</label>
         <div class="upload-row">
@@ -727,7 +733,7 @@ function renderEditor() {
   const meta = categoryMeta(project.category);
   const tabs = editorTabs(project);
   const activeTab = tabs.some((tab) => tab.id === state.editorTab) ? state.editorTab : 'basics';
-  const thumb = (project.screenshots || [])[0];
+  const thumb = project.coverImage || (project.screenshots || [])[0];
 
   const tabPanels = {
     basics: renderBasics(project),
@@ -936,6 +942,7 @@ function newProject() {
     url: '',
     linkLabel: { el: '', en: '' },
     screenshots: [],
+    coverImage: '',
   };
   state.isNew = true;
   state.tab = 'projects';
@@ -958,6 +965,9 @@ function commitEditing() {
   if (!state.editing) return;
   if (!state.editing.slug) {
     state.editing.slug = slugify(state.editing.name) || state.editing.id;
+  }
+  if (state.editing.coverImage && !(state.editing.screenshots || []).includes(state.editing.coverImage)) {
+    state.editing.coverImage = '';
   }
   const index = state.projects.findIndex((item) => item.id === state.editing.id);
   if (index === -1) state.projects.push(state.editing);
@@ -1047,8 +1057,18 @@ contentEl.addEventListener('click', (event) => {
     state.editing.downloadSize = 0;
     markDirty();
     render();
+  } else if (action === 'set-cover' && state.editing) {
+    const url = state.editing.screenshots?.[Number(target.dataset.index)];
+    if (url) {
+      state.editing.coverImage = url;
+      markDirty();
+      render();
+    }
   } else if (action === 'remove-shot' && state.editing) {
-    state.editing.screenshots.splice(Number(target.dataset.index), 1);
+    const [removed] = state.editing.screenshots.splice(Number(target.dataset.index), 1);
+    if (state.editing.coverImage === removed) {
+      state.editing.coverImage = state.editing.screenshots[0] || '';
+    }
     markDirty();
     render();
   } else if (action === 'add-shot' && state.editing) {
@@ -1056,6 +1076,7 @@ contentEl.addEventListener('click', (event) => {
     const url = input?.value?.trim();
     if (url) {
       state.editing.screenshots.push(url);
+      if (!state.editing.coverImage) state.editing.coverImage = url;
       markDirty();
       render();
     }

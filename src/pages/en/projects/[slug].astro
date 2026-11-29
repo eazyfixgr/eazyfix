@@ -45,7 +45,7 @@ const jsonLdJson = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
 <Layout
   title={seoTitle}
   description={seoDescription}
-  image={project.screenshots?.[0]}
+  image={project.coverImage || project.screenshots?.[0]}
   locale={locale}
   business={business}
 >
