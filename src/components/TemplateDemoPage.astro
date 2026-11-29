@@ -1,0 +1,23 @@
+---
+import DemoLayout from '../layouts/DemoLayout.astro';
+import { getTemplate } from '../data/templates';
+
+const { slug } = Astro.props as { slug: string };
+const template = getTemplate(slug);
+
+if (!template || !template.built) {
+  throw new Error(`Unknown template: ${slug}`);
+}
+
+const from = Astro.url.searchParams.get('from') === 'en' ? 'en' : 'el';
+---
+
+<DemoLayout
+  title={`${template.name.el} — Demo`}
+  brand={template.name.el}
+  industry={template.category.el}
+  from={from}
+  slug={template.slug}
+>
+  <slot />
+</DemoLayout>
