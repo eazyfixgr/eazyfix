@@ -13,7 +13,7 @@ interface MediaBucket {
 }
 
 const IMAGE_MAX = 6 * 1024 * 1024;
-const FILE_MAX = 24 * 1024 * 1024;
+const FILE_MAX = 25 * 1024 * 1024;
 
 const EXTENSIONS: Record<string, string> = {
   'image/jpeg': 'jpg',
